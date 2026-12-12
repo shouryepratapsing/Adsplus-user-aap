@@ -180,6 +180,8 @@ form.addEventListener("submit", async (event) => {
     return;
   }
 
+  let switchToSignin = false;
+  let signupNotice = "";
   try {
     setBusy(true, mode === "signup" ? "Creating account…" : "Signing in…");
     if (mode === "signup") {
@@ -188,12 +190,12 @@ form.addEventListener("submit", async (event) => {
         email,
         password
       });
-      setMessage(data?.user
+      signupNotice = data?.user
         ? "Account created. Check your email if verification is requested."
-        : "Account request completed. Check your email for the next step.");
+        : "Account request completed. Check your email for the next step.";
       form.reset();
       consentEl.checked = false;
-      setMode("signin");
+      switchToSignin = true;
     } else {
       const data = await requestAuth("sign-in/email", {
         email,
@@ -207,6 +209,10 @@ form.addEventListener("submit", async (event) => {
     setMessage(error.message || "Something went wrong. Please try again.", true);
   } finally {
     setBusy(false);
+    if (switchToSignin) {
+      setMode("signin");
+      setMessage(signupNotice);
+    }
     updateDial();
   }
 });
