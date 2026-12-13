@@ -191,7 +191,7 @@ form.addEventListener("submit", async (event) => {
         password
       });
       signupNotice = data?.user
-        ? "Account created. Check your email if verification is requested."
+        ? "Account created. Check your email and verify it before signing in."
         : "Account request completed. Check your email for the next step.";
       form.reset();
       consentEl.checked = false;
